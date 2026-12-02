@@ -71,31 +71,51 @@
   /* Lightbox */
   if (window.GLightbox) GLightbox({ selector: ".portfolio-lightbox" });
 
-  /* Gallery filter (Isotope) */
-  window.addEventListener("load", () => {
-    const container = $(".portfolio-container");
-    if (!container || !window.Isotope) return;
-    const iso = new Isotope(container, { itemSelector: ".portfolio-item" });
-    const filters = $("#portfolio-flters li", true);
-    filters.forEach((li) => {
-      li.setAttribute("tabindex", "0");
-      const apply = () => {
-        filters.forEach((f) => f.classList.remove("filter-active"));
-        li.classList.add("filter-active");
-        iso.arrange({ filter: li.getAttribute("data-filter") });
-      };
-      li.addEventListener("click", apply);
-      li.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          apply();
-        }
+  /* Products: "All" shows a swipeable row per category; a category tab shows its full grid */
+  const body = document.getElementById("work-body");
+  if (body) {
+    const tabs = $("#work-tabs li", true);
+    const rows = $(".cat-row", true);
+    const setView = (view, scroll) => {
+      body.dataset.view = view;
+      tabs.forEach((t) => {
+        const on = t.dataset.view === view;
+        t.classList.toggle("filter-active", on);
+        t.setAttribute("aria-selected", String(on));
+      });
+      rows.forEach((r) => { r.hidden = view !== "all" && r.dataset.cat !== view; });
+      if (scroll) {
+        const top = document.getElementById("work-tabs").getBoundingClientRect().top + window.scrollY - header.offsetHeight - 12;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    };
+    tabs.forEach((t) => {
+      t.addEventListener("click", () => setView(t.dataset.view, true));
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setView(t.dataset.view, true); }
       });
     });
-    iso.on("arrangeComplete", () => window.AOS && AOS.refresh());
-    /* images are lazy-loaded, so re-layout as each one arrives */
-    $(".portfolio-item img", true).forEach((img) => img.addEventListener("load", () => iso.layout()));
-  });
+    $(".cat-more", true).forEach((b) => b.addEventListener("click", () => setView(b.dataset.view, true)));
+
+    rows.forEach((row) => {
+      const track = row.querySelector(".cat-track");
+      const prev = row.querySelector(".cat-prev"), next = row.querySelector(".cat-next");
+      const step = () => Math.max(240, track.clientWidth * 0.8);
+      prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+      next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+      const sync = () => {
+        prev.disabled = track.scrollLeft < 8;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+      };
+      track.addEventListener("scroll", sync, { passive: true });
+      window.addEventListener("resize", sync);
+      sync();
+      track.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") next.click();
+        if (e.key === "ArrowLeft") prev.click();
+      });
+    });
+  }
 
   /* Animate on scroll */
   window.addEventListener("load", () => {

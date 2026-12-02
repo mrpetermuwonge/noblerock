@@ -1,5 +1,22 @@
 # Changelog
 
+## v2.1.0 — 2026-12-02
+
+**Products**
+- Products and gallery merged into one section. The *All* tab shows one swipeable row per category (arrows, touch swipe, keyboard); each category tab shows every item in a grid.
+- Categories: Gates, Windows, Doors, Balconies & Stairs, Stand Tanks, Steel Structures, Beds. "Sample photo" placeholders fill categories without real photos.
+- "Get a price" on every card jumps to the estimator with that item selected.
+
+**Price estimator**
+- Live estimate (UGX range) by item, size, material, finish, installation, delivery and extras; multi-item quote sent to WhatsApp. Typical-price cards.
+- All rates live in `assets/js/pricing.js` and are PLACEHOLDERS until real prices are entered.
+
+**Less crowded**
+- Removed the trust strip, call-to-action banner, footer sign-up band and separate Products icon grid; shorter About; simpler footer.
+- Added How It Works, floating WhatsApp button, price FAQ.
+- Isotope library removed (no longer needed).
+
+
 ## v2.0.0 — 2026-12-02
 
 Cleaned and optimized rebuild of the original site (the original stays in the `noblerock` folder).

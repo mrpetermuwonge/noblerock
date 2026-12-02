@@ -23,7 +23,8 @@ Versions are git tags, so every release can be restored or compared:
 
 | Tag | What it is |
 |-----|------------|
-| `v2.0.0` | Cleaned and optimized rebuild of the original template site |
+| `v2.0.0` | Cleaned and optimized rebuild (see CHANGELOG; not a separate tag in git history) |
+| `v2.1.0` | Product sliders + category tabs, price estimator, decluttered layout |
 
     git tag -a v2.1.0 -m "Describe the change"   # mark a new release
     git push origin --tags
@@ -37,7 +38,9 @@ For a bigger redesign, work on a branch (`git switch -c redesign`) and merge it 
 | What | Where |
 |------|-------|
 | Text, phone numbers, address | `index.html` |
-| Gallery photos | `assets/img/gallery/` (`name-600.webp` thumbnail + `name-1200.webp` large) and the gallery block in `index.html` |
+| **Prices (estimator)** | `assets/js/pricing.js` - the only file to edit; all current numbers are placeholders |
+| Product photos | `assets/img/gallery/`. Each photo has `name-600.webp` (card) and `name-1200.webp` (enlarged). "SAMPLE PHOTO" placeholders can be replaced by saving a real photo over the same two file names |
+| Product titles / categories | `scripts` are not needed: edit the cards directly in `index.html` |
 | Colours and fonts | `assets/css/style.css` |
 | Contact form behaviour | `assets/js/main.js` (bottom) and the `<form id="contact-form">` tag |
 
